@@ -1,3 +1,5 @@
+set_project("XEngine")
+
 add_rules("mode.debug", "mode.release")
 
 add_requires("chipmunk2d", "entt", "fmt", "libsdl", "libsdl_image", "lz4", "nlohmann_json")
@@ -19,35 +21,35 @@ if is_plat("windows") then
     add_cxflags("/wd4275") -- Disable warning: DLL-interface class 'class_1' used as base for DLL-interface blah
 end
 
-target("A4Engine")
+target("XEngine")
     set_kind("shared")
-    add_defines("A4ENGINE_BUILD")
-    add_headerfiles("include/A4Engine/*.h", "include/A4Engine/*.hpp", "include/A4Engine/*.inl")
+    add_defines("XENGINE_BUILD")
+    add_headerfiles("include/XEngine/*.h", "include/XEngine/*.hpp", "include/XEngine/*.inl")
     add_includedirs("include", { public = true })
-    add_files("src/A4Engine/**.cpp")
+    add_files("src/XEngine/**.cpp")
     add_packages("libsdl", "libsdl_image", "nlohmann_json", "fmt", "entt", "imgui", "chipmunk2d", { public = true })
     add_packages("lz4")
     add_packages("openal-soft", "dr_wav", "libsndfile")
 
-target("A4Game")
+target("XGame")
     set_kind("binary")
-    add_deps("A4Engine")
-    add_headerfiles("include/A4Game/*.h", "include/A4Game/*.hpp")
-    add_files("src/A4Game/**.cpp")
+    add_deps("XEngine")
+    add_headerfiles("include/XGame/*.h", "include/XGame/*.hpp")
+    add_files("src/XGame/**.cpp")
 	add_packages("openal-soft", "dr_wav", "libsndfile")
 	
-target("A4Test")
+target("XTest")
     set_kind("binary")
-    add_deps("A4Engine")
-    add_headerfiles("include/A4Test/*.h", "include/A4Test/*.hpp")
-    add_files("src/A4Test/**.cpp")
+    add_deps("XEngine")
+    add_headerfiles("include/XTest/*.h", "include/XTest/*.hpp")
+    add_files("src/XTest/**.cpp")
     add_packages("openal-soft", "dr_wav")
 
-target("A43D")
+target("X3D")
     set_kind("binary")
-    add_deps("A4Engine")
-    add_headerfiles("include/A43D/*.h", "include/A43D/*.hpp")
-    add_files("src/A43D/**.cpp")
+    add_deps("XEngine")
+    add_headerfiles("include/X3D/*.h", "include/X3D/*.hpp")
+    add_files("src/X3D/**.cpp")
     add_packages("glew")
 --
 -- If you want to known more usage about xmake, please see https://xmake.io
